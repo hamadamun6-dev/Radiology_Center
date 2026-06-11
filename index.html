@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز ري-سكان للأشعة | Re-Scan Radiology Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Premium Preloader -->
+<div id="preloader">
+    <div class="preloader-logo">Re-Scan</div>
+    <div class="preloader-spinner"></div>
+    <div class="preloader-text">LOADING...</div>
+</div>
+
+<!-- Premium Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<div class="top-bar"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <i class="fas fa-radiation"></i>
+            <span class="brand-text" data-ar="مركز ري-سكان للأشعة" data-en="Re-Scan Radiology Center">مركز ري-سكان للأشعة</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 text-center">
+                <li class="nav-item"><a class="nav-link active" href="#" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about" data-ar="من نحن" data-en="About Us">من نحن</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+                <li class="nav-item"><a class="nav-link" href="#patient-portal" data-ar="بوابة المريض" data-en="Patient Portal">بوابة المريض</a></li>
+                <li class="nav-item"><a class="nav-link" href="#doctors" data-ar="الأطباء" data-en="Doctors">الأطباء</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></li>
+            </ul>
+            <div class="d-flex align-items-center justify-content-center gap-3 msg-auto-align">
+                <div id="authContainer" class="d-flex align-items-center gap-2">
+                    <button id="authNavBtn" class="btn btn-outline-light btn-sm px-3" onclick="openAuthModal()">
+                        <i class="fas fa-user-circle me-1"></i>
+                        <span data-ar="دخول / تسجيل" data-en="Login / Register">دخول / تسجيل</span>
+                    </button>
+                    <span id="userGreeting" class="text-white small d-none"></span>
+                    <button id="adminDashBtn" class="btn btn-warning btn-sm d-none" onclick="openAdminDashboard()">
+                        <i class="fas fa-cogs me-1"></i><span data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</span>
+                    </button>
+                    <button id="logoutNavBtn" class="btn btn-danger btn-sm d-none" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <button class="btn btn-outline-light btn-sm" id="langToggle">
+                    <i class="fas fa-globe me-1"></i><span id="langText">English</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="home" class="hero-section text-center text-white d-flex align-items-center">
+    <canvas id="particles-canvas"></canvas>
+    <div class="container position-relative" style="z-index: 2;">
+        <h1 class="glow-text" data-aos="fade-down" data-aos-duration="1000" data-ar="أهلاً بكم في مركز ري-سكان للأشعة" data-en="Welcome to Re-Scan Radiology Center">أهلاً بكم في مركز ري-سكان للأشعة</h1>
+        <p class="lead" data-aos="fade-up" data-aos-delay="200" data-ar="دقة في التشخيص.. رعاية تثق بها" data-en="Precision in Diagnosis.. Care You Can Trust">دقة في التشخيص.. رعاية تثق بها</p>
+        <p class="subtitle" data-aos="fade-up" data-aos-delay="400" data-ar="نلتزم في مركز ري-سكان بتقديم أدق النتائج باستخدام أحدث تكنولوجيا التصوير الطبي في العالم، لضمان خطة علاجية سليمة لك ولعائلتك على يد نخبة من الاستشاريين." data-en="At Re-Scan, we are committed to providing the most accurate results using the world's latest medical imaging technology, ensuring a sound treatment plan for you and your family by top consultants.">نلتزم في مركز ري-سكان بتقديم أدق النتائج باستخدام أحدث تكنولوجيا التصوير الطبي في العالم، لضمان خطة علاجية سليمة لك ولعائلتك على يد نخبة من الاستشاريين.</p>
+        <div data-aos="zoom-in" data-aos-delay="600">
+            <a href="#services" class="btn btn-light btn-lg me-2 magnetic-btn" data-ar="استعرض خدماتنا" data-en="View Our Services">استعرض خدماتنا</a>
+            <a href="#patient-portal" class="btn btn-warning btn-lg me-2 magnetic-btn" data-ar="بوابة المريض" data-en="Patient Portal">بوابة المريض</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg magnetic-btn" data-ar="احجز موعدك" data-en="Book Appointment">احجز موعدك</a>
+        </div>
+    </div>
+    <div class="hero-stats mt-5 position-relative" style="z-index: 2;">
+        <div class="stat-box"><h2 class="counter">15+</h2><p>Years Experience</p></div>
+        <div class="stat-box"><h2 class="counter">50K+</h2><p>Patients</p></div>
+        <div class="stat-box"><h2 class="counter">24/7</h2><p>Medical Support</p></div>
+    </div>
+</header>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="py-5 reveal">
+    <div class="container">
+        <h2 class="text-center mb-5 section-title glow-text" data-aos="fade-up" data-ar="لماذا تختارنا؟" data-en="Why Choose Us?">لماذا تختارنا؟</h2>
+        <div class="row g-4">
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="100">
+                <div class="feature-item text-center neon-border">
+                    <div class="feature-icon"><i class="fas fa-award fa-3x"></i></div>
+                    <h4 data-ar="دقة متناهية" data-en="Extreme Accuracy">دقة متناهية</h4>
+                    <p data-ar="نستخدم أجهزة الجيل الرابع لضمان صور إشعاعية عالية الوضوح تساعد في التشخيص المبكر." data-en="We use 4th generation devices to ensure high-definition radiological images that aid in early diagnosis.">نستخدم أجهزة الجيل الرابع لضمان صور إشعاعية عالية الوضوح تساعد في التشخيص المبكر.</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="200">
+                <div class="feature-item text-center neon-border">
+                    <div class="feature-icon"><i class="fas fa-clock fa-3x"></i></div>
+                    <h4 data-ar="سرعة التسليم" data-en="Fast Delivery">سرعة التسليم</h4>
+                    <p data-ar="نقدر وقتك، لذا نوفر تقاريرك الطبية في وقت قياسي وبطرق رقمية آمنة للوصول الفوري." data-en="We value your time, so we provide your medical reports in record time through secure digital access.">نقدر وقتك، لذا نوفر تقاريرك الطبية في وقت قياسي وبطرق رقمية آمنة للوصول الفوري.</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="300">
+                <div class="feature-item text-center neon-border">
+                    <div class="feature-icon"><i class="fas fa-user-md fa-3x"></i></div>
+                    <h4 data-ar="استشاريون دوليون" data-en="International Consultants">استشاريون دوليون</h4>
+                    <p data-ar="يتم تقييم نتائجك من قبل فريق استشاريين معتمدين دولياً لضمان أعلى معايير الجودة." data-en="Your results are evaluated by a team of internationally certified consultants to ensure the highest quality standards.">يتم تقييم نتائجك من قبل فريق استشاريين معتمدين دولياً لضمان أعلى معايير الجودة.</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="flip-left" data-aos-delay="400">
+                <div class="feature-item text-center neon-border">
+                    <div class="feature-icon"><i class="fas fa-robot fa-3x"></i></div>
+                    <h4 data-ar="ذكاء اصطناعي طبي" data-en="Medical AI">ذكاء اصطناعي طبي</h4>
+                    <p data-ar="نستخدم نماذج ذكاء اصطناعي متطورة لتحليل المخاطر الصحية وتقديم تنبؤات دقيقة للأمراض المزمنة." data-en="We use advanced AI models to analyze health risks and provide accurate predictions for chronic diseases.">نستخدم نماذج ذكاء اصطناعي متطورة لتحليل المخاطر الصحية وتقديم تنبؤات دقيقة للأمراض المزمنة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="py-5 reveal">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h2 class="mb-4 section-title glow-text" data-ar="من نحن" data-en="About Us">من نحن</h2>
+                <p data-ar="مركز ري-سكان للأشعة ليس مجرد مركز طبي، بل هو شريكك الموثوق في رحلة التعافي. بفضل الله ثم بخبرة تمتد لأكثر من 15 عاماً، نقدم أدق الفحوصات الإشعاعية باستخدام تكنولوجيا متقدمة." data-en="Re-Scan Radiology Center is not just a medical center; it is your trusted partner in your recovery journey. With over 15 years of experience, we provide the most accurate radiological exams using advanced technology.">مركز ري-سكان للأشعة ليس مجرد مركز طبي، بل هو شريكك الموثوق في رحلة التعافي. بفضل الله ثم بخبرة تمتد لأكثر من 15 عاماً، نقدم أدق الفحوصات الإشعاعية باستخدام تكنولوجيا متقدمة.</p>
+                <ul class="list-unstyled mt-4">
+                    <li><i class="fas fa-check-circle text-primary me-2 glow-text"></i><span data-ar="أكثر من 15 عاماً من الخبرة السريرية" data-en="Over 15 years of clinical experience">أكثر من 15 عاماً من الخبرة السريرية</span></li>
+                    <li><i class="fas fa-check-circle text-primary me-2 glow-text"></i><span data-ar="أكثر من 50,000 فحص وتشخيص ناجح" data-en="Over 50,000 successful diagnoses">أكثر من 50,000 فحص وتشخيص ناجح</span></li>
+                    <li><i class="fas fa-check-circle text-primary me-2 glow-text"></i><span data-ar="حاصلون على أعلى اعتمادات الجودة الصحية" data-en="Highest health quality accreditations">حاصلون على أعلى اعتمادات الجودة الصحية</span></li>
+                    <li><i class="fas fa-check-circle text-primary me-2 glow-text"></i><span data-ar="تقنية الذكاء الاصطناعي لدعم التشخيص المبكر" data-en="AI technology supporting early diagnosis">تقنية الذكاء الاصطناعي لدعم التشخيص المبكر</span></li>
+                </ul>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                <img src="images/about.jpg" alt="About Us" class="img-fluid rounded shadow-lg about-img neon-border">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="py-5 reveal">
+    <div class="container">
+        <h2 class="text-center mb-5 section-title glow-text" data-aos="fade-up" data-ar="خدماتنا التشخيصية" data-en="Our Diagnostic Services">خدماتنا التشخيصية</h2>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="100">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-magnet fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="أشعة رنين مغناطيسي (MRI)" data-en="MRI Scan">أشعة رنين مغناطيسي (MRI)</h5>
+                        <p class="card-text" data-ar="نقدم أجهزة رنين مفتوحة ومغلقة، مثالية لتشخيص دقيق لأنسجة المخ، العمود الفقري، والمفاصل." data-en="Open and closed MRI machines for precise brain, spine, and joint imaging.">نقدم أجهزة رنين مفتوحة ومغلقة، مثالية لتشخيص دقيق لأنسجة المخ، العمود الفقري، والمفاصل.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('MRI')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="200">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-x-ray fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="أشعة مقطعية (CT Scan)" data-en="CT Scan">أشعة مقطعية (CT Scan)</h5>
+                        <p class="card-text" data-ar="أجهزة تصوير متعددة المقاطع تتيح فحص الأعضاء بدقة متناهية وبأقل جرعة إشعاعية." data-en="Multi-slice scanners offering extremely precise organ exams with minimal radiation dose.">أجهزة تصوير متعددة المقاطع تتيح فحص الأعضاء بدقة متناهية وبأقل جرعة إشعاعية.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('CT Scan')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="300">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-baby fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="أشعة سونار (Ultrasound)" data-en="Ultrasound">أشعة سونار (Ultrasound)</h5>
+                        <p class="card-text" data-ar="تصوير آمن بالموجات فوق الصوتية لمتابعة نمو الجنين وفحوصات الثدي والغدة الدرقية." data-en="Safe ultrasound imaging to monitor fetal growth and high-precision checks of breasts and thyroid.">تصوير آمن بالموجات فوق الصوتية لمتابعة نمو الجنين وفحوصات الثدي والغدة الدرقية.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('Ultrasound')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="400">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-bone fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="أشعة عادية (X-Ray)" data-en="X-Ray">أشعة عادية (X-Ray)</h5>
+                        <p class="card-text" data-ar="فحوصات الأشعة السينية للعظام والصدر والأسنان بأحدث الأجهزة الرقمية." data-en="Digital X-ray for bones, chest, and teeth with the latest devices providing instant images.">فحوصات الأشعة السينية للعظام والصدر والأسنان بأحدث الأجهزة الرقمية.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('X-Ray')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="500">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-heartbeat fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="تصوير الأوعية (Angiography)" data-en="Angiography">تصوير الأوعية (Angiography)</h5>
+                        <p class="card-text" data-ar="تصوير دقيق للأوعية الدموية والشرايين لتشخيص الأمراض القلبية والجلطات مبكراً." data-en="Precise imaging of blood vessels and arteries for early diagnosis of heart diseases and clots.">تصوير دقيق للأوعية الدموية والشرايين لتشخيص الأمراض القلبية والجلطات مبكراً.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('Angiography')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="600">
+                <div class="card h-100 shadow-sm service-card neon-border">
+                    <div class="card-body text-center">
+                        <div class="service-icon"><i class="fas fa-walking fa-3x"></i></div>
+                        <h5 class="card-title" data-ar="كثافة العظام (DEXA)" data-en="Bone Density (DEXA)">كثافة العظام (DEXA)</h5>
+                        <p class="card-text" data-ar="فحص آمن وسريع لقياس كثافة العظام والكشف المبكر عن هشاشة العظام لتفادي الكسور." data-en="Safe and rapid exam to measure bone density and early detect osteoporosis.">فحص آمن وسريع لقياس كثافة العظام والكشف المبكر عن هشاشة العظام لتفادي الكسور.</p>
+                        <button class="btn btn-outline-primary mt-auto magnetic-btn" onclick="orderService('DEXA')" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PATIENT PORTAL ===== -->
+<section id="patient-portal" class="py-5" style="background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d1b2a 100%);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-warning text-dark px-3 py-2 mb-3 fs-6">Patient Portal</span>
+            <h2 class="section-title text-white" data-ar="بوابة المريض (دخول مطلوب)" data-en="Patient Portal (Login Required)">بوابة المريض (دخول مطلوب)</h2>
+            <p class="text-white-50" data-ar="بعد تسجيل الدخول ستظهر لك: الفحوصات السابقة، شرح تقارير الأشعة بالذكاء الاصطناعي، وحجز موعد جديد حسب نوع الفحص وجزء الجسم. مدة كل فحص: 30 دقيقة." data-en="After login you can access: previous scans, AI explanation for radiology reports, and new booking by scan type and body part. Each scan duration is 30 minutes.">بعد تسجيل الدخول ستظهر لك: الفحوصات السابقة، شرح تقارير الأشعة بالذكاء الاصطناعي، وحجز موعد جديد حسب نوع الفحص وجزء الجسم. مدة كل فحص: 30 دقيقة.</p>
+        </div>
+        <div id="portalLocked" class="ai-card p-4 text-center text-white">
+            <p class="mb-3" data-ar="الرجاء تسجيل الدخول أولاً لفتح بوابة المريض." data-en="Please login first to access the patient portal.">الرجاء تسجيل الدخول أولاً لفتح بوابة المريض.</p>
+            <button class="btn btn-warning" onclick="openAuthModal()">تسجيل الدخول</button>
+        </div>
+
+        <div id="portalContent" class="d-none">
+            <div class="d-flex justify-content-center gap-3 mb-4 mt-4">
+                <button class="btn btn-warning" id="tabReportsBtn" onclick="switchPortalTab('reports')">الفحوصات السابقة</button>
+                <button class="btn btn-outline-warning" id="tabAiBtn" onclick="switchPortalTab('ai')">شرح التقرير بالذكاء الاصطناعي</button>
+                <button class="btn btn-outline-warning" id="tabBookingBtn" onclick="switchPortalTab('booking')">حجز موعد جديد</button>
+            </div>
+
+            <div id="portalReportsTab" class="ai-card p-4">
+                <h4 class="text-white mb-3">📁 الفحوصات والتقارير السابقة</h4>
+                <div id="myReportsList" class="text-white-50">...</div>
+            </div>
+
+            <div id="portalAiTab" class="ai-card p-4 d-none">
+                <h4 class="text-white mb-3">🤖 شرح تقرير الأشعة بالذكاء الاصطناعي</h4>
+                <div class="mb-3">
+                    <label class="text-white-50 small">اختر تقرير سابق (اختياري)</label>
+                    <select id="reportSelector" class="form-select ai-input"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="text-white-50 small">نص التقرير</label>
+                    <textarea id="reportTextInput" class="form-control ai-input" rows="6" placeholder="الصق تقرير الأشعة هنا..."></textarea>
+                </div>
+                <button class="btn btn-warning w-100" onclick="explainReportWithAI()">تحليل وشرح التقرير</button>
+                <div id="aiExplainResult" class="mt-3"></div>
+            </div>
+
+            <div id="portalBookingTab" class="ai-card p-4 d-none">
+                <h4 class="text-white mb-3">📅 حجز موعد فحص (مدة كل فحص 30 دقيقة)</h4>
+                <form onsubmit="submitPortalBooking(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="text-white-50 small">نوع الفحص</label>
+                            <select id="portalScanType" class="form-select ai-input" onchange="updateBodyParts('portalScanType','portalBodyPart')"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-white-50 small">جزء الجسم</label>
+                            <select id="portalBodyPart" class="form-select ai-input"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-white-50 small">تاريخ الفحص</label>
+                            <input type="date" id="portalBookingDate" class="form-control ai-input" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-white-50 small">وقت الفحص</label>
+                            <select id="portalBookingTime" class="form-select ai-input"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-white-50 small">المدة</label>
+                            <input type="text" class="form-control ai-input" value="30 دقيقة" readonly>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 mt-3">تأكيد الحجز</button>
+                </form>
+                <hr class="border-light opacity-25">
+                <h5 class="text-white">حجوزاتي</h5>
+                <div id="myBookingsList" class="text-white-50">...</div>
+            </div>
+        </div>
+
+        <p class="text-center text-white-50 mt-4 small">⚠️ يفضل مراجعة طبيب مختص قبل اتخاذ أي قرار علاجي.</p>
+    </div>
+</section>
+
+<!-- ===== STATS TIMELINE ===== -->
+<section id="stats-timeline" class="py-5 text-white">
+    <div class="container">
+        <div class="stats-box p-5 rounded-4 shadow" style="background-color: #623667;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="m-0" data-ar="مركز ري-سكان بالأرقام" data-en="Re-Scan in Numbers">مركز ري-سكان بالأرقام</h3>
+                <h2 id="timeline-year" class="display-4 fw-bold m-0">2010</h2>
+            </div>
+            <div class="timeline-slider-container mb-5 position-relative">
+                <input type="range" class="form-range custom-slider" id="yearSlider" min="0" max="100" value="0">
+            </div>
+            <div class="row text-center mt-4">
+                <div class="col-4">
+                    <h2 id="stat-scans" class="fw-bold display-5">12,000</h2>
+                    <p class="m-0 text-white-50" data-ar="فحص" data-en="Scans">فحص</p>
+                </div>
+                <div class="col-4">
+                    <h2 id="stat-patients" class="fw-bold display-5">950</h2>
+                    <p class="m-0 text-white-50" data-ar="مريض" data-en="Patients">مريض</p>
+                </div>
+                <div class="col-4">
+                    <h2 id="stat-referrals" class="fw-bold display-5">80</h2>
+                    <p class="m-0 text-white-50" data-ar="تحويل طبي" data-en="Medical Referrals">تحويل طبي</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DOCTORS ===== -->
+<section id="doctors" class="py-5 reveal">
+    <div class="container">
+        <h2 class="text-center mb-5 section-title glow-text" data-aos="fade-up" data-ar="فريقنا الطبي المتميز" data-en="Our Elite Medical Team">فريقنا الطبي المتميز</h2>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 shadow-sm doctor-card neon-border">
+                    <img src="images/doc1.jpg" class="card-img-top" alt="Doctor">
+                    <div class="card-body text-center">
+                        <h5 class="card-title" data-ar="د. أحمد المحمد" data-en="Dr. Ahmed Al-Mohammed">د. أحمد المحمد</h5>
+                        <p class="text-primary font-weight-bold glow-text" data-ar="استشاري الأشعة التشخيصية" data-en="Diagnostic Radiology Consultant">استشاري الأشعة التشخيصية</p>
+                        <p class="card-text text-muted" data-ar="خبرة تتجاوز 20 عاماً في تشخيص الرنين المغناطيسي والأشعة المقطعية المتقدمة." data-en="Over 20 years of experience in advanced MRI and CT scan diagnosis.">خبرة تتجاوز 20 عاماً في تشخيص الرنين المغناطيسي والأشعة المقطعية المتقدمة.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 shadow-sm doctor-card neon-border">
+                    <img src="images/doc2.jpg" class="card-img-top" alt="Doctor">
+                    <div class="card-body text-center">
+                        <h5 class="card-title" data-ar="د. ناديا الشديدي" data-en="Dr. Nadia Al-shadidi">د. ناديا الشديدي</h5>
+                        <p class="text-primary font-weight-bold glow-text" data-ar="أخصائية أشعة النساء والولادة" data-en="Women's Imaging Specialist">أخصائية أشعة النساء والولادة</p>
+                        <p class="card-text text-muted" data-ar="متخصصة بدقة في فحوصات الماموجرام ومتابعة تطور الأجنة عبر السونار ثلاثي الأبعاد." data-en="Highly specialized in breast mammogram exams and 3D ultrasound fetal monitoring.">متخصصة بدقة في فحوصات الماموجرام ومتابعة تطور الأجنة عبر السونار ثلاثي الأبعاد.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100 shadow-sm doctor-card neon-border">
+                    <img src="images/doc3.jpg" class="card-img-top" alt="Doctor">
+                    <div class="card-body text-center">
+                        <h5 class="card-title" data-ar="د. خالد الصالح" data-en="Dr. Khaled Al-Saleh">د. خالد الصالح</h5>
+                        <p class="text-primary font-weight-bold glow-text" data-ar="استشاري القلب والأوعية" data-en="Cardiac & Vascular Consultant">استشاري القلب والأوعية</p>
+                        <p class="card-text text-muted" data-ar="خبير معتمد في تصوير الشرايين والأوعية الدموية وتقديم تقارير دقيقة لمرضى القلب." data-en="Certified expert in arterial and vascular imaging providing precise reports for cardiac patients.">خبير معتمد في تصوير الشرايين والأوعية الدموية وتقديم تقارير دقيقة لمرضى القلب.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="py-5 reveal">
+    <div class="container">
+        <h2 class="text-center mb-5 section-title glow-text" data-aos="fade-up" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+        <div class="row">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="contact-info-box mb-4 p-4 bg-white rounded shadow-sm neon-border">
+                    <h4 class="mb-3 text-primary glow-text" data-ar="معلومات الاتصال" data-en="Contact Information">معلومات الاتصال</h4>
+                    <p><i class="fas fa-clock me-2 text-primary glow-text"></i><span data-ar="يومياً: 8:00 صباحاً - 10:00 مساءً" data-en="Daily: 8:00 AM - 10:00 PM">يومياً: 8:00 صباحاً - 10:00 مساءً</span></p>
+                    <p><i class="fas fa-phone me-2 text-primary glow-text"></i><span>96597652761+</span></p>
+                    <p><i class="fas fa-map-marker-alt me-2 text-primary glow-text"></i><span data-ar="الكويت، مدينة الكويت، شارع العمرية" data-en="Kuwait, Kuwait City, Omariya Street">الكويت، مدينة الكويت، شارع العمرية</span></p>
+                </div>
+                <form id="contactForm" class="bg-white p-4 rounded shadow-sm neon-border">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" data-placeholder-ar="الاسم بالكامل" data-placeholder-en="Full Name" placeholder="الاسم بالكامل" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" data-placeholder-ar="البريد الإلكتروني" data-placeholder-en="Email Address" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="tel" class="form-control" data-placeholder-ar="رقم الهاتف" data-placeholder-en="Phone Number" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="4" data-placeholder-ar="كيف يمكننا مساعدتك؟" data-placeholder-en="How can we help you?" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 magnetic-btn" data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</button>
+                </form>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                <div class="map-container shadow-sm h-100 min-vh-50 neon-border">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111244.38203534244!2d47.891543389445175!3d29.3809673070409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9c83ce455983%3A0xc314841bb39634!2sKuwait%20City!5e0!3m2!1sen!2skw!4v1700000000000!5m2!1sen!2skw" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-primary text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                <h5 class="fw-bold mb-1" data-ar="مركز ري-سكان للأشعة" data-en="Re-Scan Radiology Center">مركز ري-سكان للأشعة</h5>
+                <p class="mb-0 opacity-75" data-ar="دقة في التشخيص.. رعاية تثق بها" data-en="Precision in Diagnosis.. Care You Can Trust">دقة في التشخيص.. رعاية تثق بها</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <div class="social-links mb-2">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="https://wa.me/96597652761" class="text-white"><i class="fab fa-whatsapp fa-lg"></i></a>
+                </div>
+                <small class="opacity-75" data-ar="جميع الحقوق محفوظة © 2025" data-en="All rights reserved © 2025">جميع الحقوق محفوظة © 2025</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div id="authModal" class="custom-modal" style="display:none;">
+    <div class="custom-modal-content" style="background:#fff;color:#212529;padding:20px;border-radius:16px;max-width:400px;width:92%;max-height:85vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,0.3);text-align:right;direction:rtl;position:relative;">
+        <span onclick="closeAuthModal()" style="color:#aaa;font-size:28px;cursor:pointer;position:absolute;left:20px;top:15px;">&times;</span>
+        <div id="loginForm">
+            <h3 class="text-center mb-4 text-primary fw-bold" data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</h3>
+            <form onsubmit="handleLogin(event)">
+                <div id="loginStatus" class="small mb-2 text-danger"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;" data-ar="البريد الإلكتروني:" data-en="Email:">البريد الإلكتروني:</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;" data-ar="كلمة المرور:" data-en="Password:">كلمة المرور:</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 my-2" data-ar="دخول" data-en="Login">دخول</button>
+            </form>
+            <p class="text-center mt-3 small" style="color:#6c757d;">
+                <span data-ar="ليس لديك حساب؟" data-en="Don't have an account?">ليس لديك حساب؟</span>
+                <a href="javascript:void(0)" onclick="toggleAuthForms(false)" class="fw-bold ms-1" data-ar="سجل كمستخدم جديد" data-en="Register here">سجل كمستخدم جديد</a>
+            </p>
+        </div>
+        <div id="registerForm" style="display:none;">
+            <h3 class="text-center mb-4 text-success fw-bold" data-ar="تسجيل مستخدم جديد" data-en="Create Account">تسجيل مستخدم جديد</h3>
+            <form onsubmit="handleRegister(event)">
+                <div id="registerStatus" class="small mb-2 text-danger"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;" data-ar="الاسم الكامل:" data-en="Full Name:">الاسم الكامل:</label>
+                    <input type="text" id="regName" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;" data-ar="البريد الإلكتروني:" data-en="Email:">البريد الإلكتروني:</label>
+                    <input type="email" id="regEmail" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;" data-ar="كلمة المرور:" data-en="Password:">كلمة المرور:</label>
+                    <input type="password" id="regPassword" class="form-control" required>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-7">
+                        <label class="form-label fw-bold mb-1" style="color:#495057;">تاريخ الميلاد</label>
+                        <input type="date" id="regBirthDate" class="form-control" required onchange="calculateAgeFromBirthDate()">
+                    </div>
+                    <div class="col-5">
+                        <label class="form-label fw-bold mb-1" style="color:#495057;">العمر</label>
+                        <input type="number" id="regAge" class="form-control" readonly>
+                    </div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-bold mb-1" style="color:#495057;">الطول (سم)</label>
+                        <input type="number" id="regHeight" class="form-control" required>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-bold mb-1" style="color:#495057;">الوزن (كغ)</label>
+                        <input type="number" id="regWeight" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="color:#495057;">تاريخ مرضي سابق (مبسط)</label>
+                    <textarea id="regHistory" class="form-control" rows="2" placeholder="مثال: سكري، ضغط، عملية سابقة..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100 my-2" data-ar="إنشاء الحساب" data-en="Sign Up">إنشاء الحساب</button>
+            </form>
+            <p class="text-center mt-3 small" style="color:#6c757d;">
+                <span data-ar="لديك حساب بالفعل؟" data-en="Already have an account?">لديك حساب بالفعل؟</span>
+                <a href="javascript:void(0)" onclick="toggleAuthForms(true)" class="fw-bold ms-1" data-ar="تسجيل الدخول" data-en="Login here">تسجيل الدخول</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div id="advancedBookingModal" class="custom-modal" style="display:none;">
+    <div class="custom-modal-content" style="text-align:right;direction:rtl;position:relative;">
+        <button onclick="closeBookingModal()" class="modal-close-btn">&times;</button>
+        <h4 class="mb-4 text-primary text-center" id="modalScanTitle">حجز موعد فحص</h4>
+        <p class="text-muted text-center small mb-4" data-ar="الرجاء اختيار تاريخ ووقت الفحص المناسب لك." data-en="Please select the appropriate scan date and time.">الرجاء اختيار تاريخ ووقت الفحص المناسب لك.</p>
+        <form onsubmit="handleBookingSubmit(event)">
+            <input type="hidden" id="selectedScanType">
+            <div class="mb-3">
+                <label class="form-label fw-bold">جزء الجسم</label>
+                <select id="bookingBodyPart" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold" data-ar="تاريخ الفحص:" data-en="Scan Date:">تاريخ الفحص:</label>
+                <input type="date" id="bookingDate" class="form-control" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold" data-ar="الوقت المتاح:" data-en="Available Time:">الوقت المتاح:</label>
+                <select id="bookingTime" class="form-select">
+                    <option value="08:00">08:00 صباحاً</option>
+                    <option value="08:30">08:30 صباحاً</option>
+                    <option value="09:00">09:00 صباحاً</option>
+                    <option value="09:30">09:30 صباحاً</option>
+                    <option value="10:00">10:00 صباحاً</option>
+                    <option value="10:30">10:30 صباحاً</option>
+                    <option value="11:00">11:00 صباحاً</option>
+                    <option value="11:30">11:30 صباحاً</option>
+                    <option value="14:00">02:00 مساءً</option>
+                    <option value="14:30">02:30 مساءً</option>
+                    <option value="15:00">03:00 مساءً</option>
+                    <option value="17:00">05:00 مساءً</option>
+                    <option value="19:30">07:30 مساءً</option>
+                    <option value="21:30">09:30 مساءً</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" data-ar="تأكيد الحجز وإرساله للنظام" data-en="Confirm & Send to System">تأكيد الحجز وإرساله للنظام</button>
+        </form>
+        <p class="small text-muted mt-2 mb-0 text-center">مدة الفحص: 30 دقيقة</p>
+    </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD MODAL ===== -->
+<div id="adminModal" class="custom-modal" style="display:none;">
+    <div class="custom-modal-content" style="max-width:800px;width:95%;text-align:right;direction:rtl;position:relative;padding:30px;">
+        <button onclick="closeAdminDashboard()" class="modal-close-btn">&times;</button>
+        <h4 class="mb-4 text-warning text-center">⚙️ لوحة إدارة مركز ري-سكان</h4>
+        <ul class="nav nav-tabs mb-3" id="adminTabs">
+            <li class="nav-item"><a class="nav-link active" href="#" onclick="loadAdminTab('bookings', event)">📅 الحجوزات</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="loadAdminTab('patients', event)">👥 المرضى</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="loadAdminTab('ai_requests', event)">🤖 طلبات الذكاء الاصطناعي</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="loadAdminTab('overview', event)">📊 نظرة عامة</a></li>
+        </ul>
+        <div id="adminContent" style="min-height:300px;">
+            <div class="text-center py-5"><div class="spinner-border text-warning"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="javascript:void(0)" onclick="orderService('استفسار عام')" class="whatsapp-float" data-aos="zoom-in" data-aos-delay="1000">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
