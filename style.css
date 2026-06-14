@@ -1114,3 +1114,60 @@ footer .social-links a:hover {
     transform: scale(1.1);
     color: #00d4ff;
 }
+/* Light Theme Mode */
+body.light-theme {
+    background: #f8f9fa;
+    color: #212529;
+}
+body.light-theme .navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+body.light-theme .navbar-brand, 
+body.light-theme .nav-link, 
+body.light-theme .section-title, 
+body.light-theme .hero-section h1,
+body.light-theme .stat-box h2 {
+    color: #0a2540 !important;
+    text-shadow: none;
+    -webkit-text-fill-color: #0a2540;
+}
+body.light-theme .hero-section .lead,
+body.light-theme .hero-section .subtitle,
+body.light-theme .stat-box p {
+    color: #495057 !important;
+}
+body.light-theme .feature-item, 
+body.light-theme .service-card, 
+body.light-theme .doctor-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+body.light-theme .feature-item h4, 
+body.light-theme .feature-item p,
+body.light-theme .service-card h5, 
+body.light-theme .service-card p {
+    color: #212529 !important;
+}
+body.light-theme .ai-card, body.light-theme #patient-portal {
+    background: #ffffff !important;
+    color: #212529 !important;
+    border: 1px solid #e9ecef;
+}
+body.light-theme .ai-card h4, body.light-theme .ai-card p, body.light-theme .ai-card label {
+    color: #212529 !important;
+}
+body.light-theme .ai-input {
+    background: #f8f9fa !important;
+    border: 1px solid #ced4da !important;
+    color: #212529 !important;
+}
+body.light-theme .btn-outline-light {
+    color: #0a2540;
+    border-color: #0a2540;
+}
+body.light-theme .btn-outline-light:hover {
+    background: #0a2540;
+    color: #ffffff;
+}
